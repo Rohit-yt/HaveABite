@@ -1,0 +1,2254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Have A Bite | Premium E-Cafe | Hyderabad</title>
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="https://img.icons8.com/color/96/cafe.png">
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <!-- Mapbox for GPS -->
+    <script src='https://api.mapbox.com/mapbox-gl-js/v2.9.1/mapbox-gl.js'></script>
+    <link href='https://api.mapbox.com/mapbox-gl-js/v2.9.1/mapbox-gl.css' rel='stylesheet' />
+    <!-- GSAP for Premium Animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/TextPlugin.min.js"></script>
+    <style>
+        /* ===== ROOT VARIABLES ===== */
+        :root {
+            --primary: #FF6B35;
+            --secondary: #0f0f1f;
+            --accent: #FFD166;
+            --light: #F8F9FA;
+            --dark: #1c1f22;
+            --success: #06D6A0;
+            --warning: #FFD166;
+            --danger: #EF476F;
+            --info: #118AB2;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            --radius: 20px;
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* ===== BASE STYLES ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #0a0a0a;
+            color: var(--light);
+            overflow-x: hidden;
+            line-height: 1.6;
+            position: relative;
+            min-height: 100vh;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        section {
+            padding: 100px 0;
+            position: relative;
+        }
+
+        /* ===== SPACE BACKGROUND ===== */
+        #space-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -3;
+            background: radial-gradient(ellipse at center, #1a1a2e 0%, #0a0a1a 50%, #000000 100%);
+            overflow: hidden;
+        }
+
+        .stars-layer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 200%;
+            pointer-events: none;
+        }
+
+        #stars-1 { animation: starFloat 100s infinite linear; }
+        #stars-2 { animation: starFloat 150s infinite linear; opacity: 0.7; }
+        #stars-3 { animation: starFloat 200s infinite linear; opacity: 0.5; }
+
+        @keyframes starFloat {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-50%); }
+        }
+
+        /* ===== GLASS MORPHISM ===== */
+        .glass {
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px) saturate(180%);
+            -webkit-backdrop-filter: blur(15px) saturate(180%);
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            border-radius: var(--radius);
+        }
+
+        /* ===== INTERACTIVE ORBITAL SYSTEM ===== */
+        #interactive-orbit {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .floating-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(60px);
+            opacity: 0.3;
+            mix-blend-mode: screen;
+            animation: floatOrb 25s infinite ease-in-out;
+        }
+
+        .orb-1 {
+            width: 500px; height: 500px;
+            background: radial-gradient(circle, #FF6B35, transparent 70%);
+            top: 10%; left: 5%;
+            animation-delay: 0s;
+        }
+        .orb-2 {
+            width: 400px; height: 400px;
+            background: radial-gradient(circle, #06D6A0, transparent 70%);
+            bottom: 15%; right: 10%;
+            animation-delay: -8s;
+        }
+        .orb-3 {
+            width: 300px; height: 300px;
+            background: radial-gradient(circle, #FFD166, transparent 70%);
+            top: 60%; left: 85%;
+            animation-delay: -15s;
+        }
+
+        @keyframes floatOrb {
+            0%, 100% { transform: translate(0, 0) scale(1) rotate(0deg); }
+            25% { transform: translate(40px, -40px) scale(1.1) rotate(90deg); }
+            50% { transform: translate(-30px, 30px) scale(0.95) rotate(180deg); }
+            75% { transform: translate(-40px, -30px) scale(1.05) rotate(270deg); }
+        }
+
+        /* ===== SCROLL PROGRESS ===== */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--accent), var(--success));
+            z-index: 1001;
+            transition: width 0.1s ease;
+            box-shadow: 0 0 10px rgba(255, 107, 53, 0.5);
+        }
+
+        /* ===== CURSOR FOLLOWER ===== */
+        .cursor-follower {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            background: radial-gradient(circle, var(--primary) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            mix-blend-mode: screen;
+            transition: transform 0.1s ease;
+            filter: blur(1px);
+            box-shadow: 0 0 20px var(--primary);
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            padding: 20px 0;
+            transition: var(--transition);
+            background: rgba(15, 15, 31, 0.7);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border-bottom: 1px solid rgba(255, 107, 53, 0.2);
+        }
+
+        header.scrolled {
+            padding: 15px 0;
+            background: rgba(15, 15, 31, 0.95);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border-bottom-color: rgba(255, 107, 53, 0.3);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .logo:hover {
+            transform: translateY(-2px);
+        }
+
+        .logo-icon {
+            font-size: 2.8rem;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            filter: drop-shadow(0 0 20px rgba(255, 107, 53, 0.6));
+            transition: var(--transition);
+        }
+
+        .logo:hover .logo-icon {
+            transform: rotate(20deg) scale(1.1);
+        }
+
+        .logo h1 {
+            font-size: 2rem;
+            font-weight: 800;
+            background: linear-gradient(to right, #FF6B35, #FFD166, #FF6B35);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            background-size: 200% auto;
+            animation: textShine 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes textShine {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 100% 50%; }
+        }
+
+        /* ===== NAVIGATION ===== */
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.1rem;
+            padding: 8px 0;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .nav-links a::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            transition: var(--transition);
+            border-radius: 2px;
+        }
+
+        .nav-links a:hover {
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .nav-links a:hover::before {
+            width: 100%;
+        }
+
+        .nav-links a.active {
+            color: white;
+        }
+
+        .nav-links a.active::before {
+            width: 100%;
+        }
+
+        /* ===== HEADER ACTIONS ===== */
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .cart-icon {
+            position: relative;
+            font-size: 1.8rem;
+            color: var(--accent);
+            cursor: pointer;
+            transition: var(--transition);
+            padding: 10px;
+            border-radius: 50%;
+            background: rgba(255, 209, 102, 0.1);
+        }
+
+        .cart-icon:hover {
+            transform: scale(1.1) rotate(15deg);
+            color: var(--primary);
+            background: rgba(255, 107, 53, 0.2);
+            box-shadow: 0 0 20px rgba(255, 107, 53, 0.3);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: var(--primary);
+            color: white;
+            font-size: 0.8rem;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            box-shadow: 0 0 10px rgba(255, 107, 53, 0.7);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        /* ===== BUTTONS ===== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 18px 42px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), #ff8c5a);
+            color: white;
+            box-shadow: 0 10px 30px rgba(255, 107, 53, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 20px 40px rgba(255, 107, 53, 0.4);
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.7s;
+            z-index: -1;
+        }
+
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: white;
+            border: 2px solid var(--primary);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-outline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 107, 53, 0.2), transparent);
+            transition: left 0.7s;
+            z-index: -1;
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(255, 107, 53, 0.3);
+        }
+
+        .btn-outline:hover::before {
+            left: 100%;
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            padding: 150px 0 100px;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, rgba(255, 107, 53, 0.1) 0%, transparent 70%);
+            z-index: -1;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h2 {
+            font-size: 4.5rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #FF6B35 0%, #FFD166 50%, #ffffff 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            background-size: 200% auto;
+            animation: gradientShift 5s ease-in-out infinite alternate;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 100% 50%; }
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+            line-height: 1.8;
+            font-weight: 300;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 20px;
+            margin-top: 2rem;
+        }
+
+        /* ===== SECTION TITLES ===== */
+        .section-title {
+            text-align: center;
+            font-size: 3.5rem;
+            margin-bottom: 50px;
+            color: white;
+            position: relative;
+            padding-bottom: 20px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        /* ===== MENU SECTION ===== */
+        .menu-filters {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 12px 28px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 107, 53, 0.3);
+            border-radius: 50px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            color: white;
+            font-size: 1rem;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: linear-gradient(135deg, var(--primary), #ff8c5a);
+            color: white;
+            border-color: transparent;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(255, 107, 53, 0.3);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .menu-item {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: var(--radius);
+            overflow: hidden;
+            transition: var(--transition);
+            border: 1px solid rgba(255, 107, 53, 0.1);
+            backdrop-filter: blur(10px);
+            position: relative;
+            height: 100%;
+            transform-style: preserve-3d;
+            perspective: 1000px;
+        }
+
+        .menu-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.05), transparent);
+            transition: left 0.7s;
+            z-index: 1;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-15px) rotateX(5deg);
+            border-color: rgba(255, 107, 53, 0.4);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
+        }
+
+        .menu-item:hover::before {
+            left: 100%;
+        }
+
+        .menu-item-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .menu-item:hover .menu-item-img {
+            transform: scale(1.08);
+        }
+
+        .menu-item-content {
+            padding: 25px;
+        }
+
+        .menu-item-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .menu-item h3 {
+            font-size: 1.5rem;
+            color: white;
+            font-weight: 600;
+        }
+
+        .menu-item-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            background: rgba(255, 107, 53, 0.1);
+            padding: 5px 15px;
+            border-radius: 20px;
+        }
+
+        .menu-item-desc {
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .menu-item-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .menu-item-rating {
+            color: var(--accent);
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .add-to-cart {
+            background: linear-gradient(135deg, var(--primary), #ff8c5a);
+            color: white;
+            border: none;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            box-shadow: 0 5px 15px rgba(255, 107, 53, 0.3);
+        }
+
+        .add-to-cart:hover {
+            transform: scale(1.1) rotate(90deg);
+            box-shadow: 0 8px 20px rgba(255, 107, 53, 0.5);
+        }
+
+        /* ===== VIDEO SECTION ===== */
+        .video-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            border: 2px solid rgba(255, 107, 53, 0.3);
+            position: relative;
+        }
+
+        .video-container video {
+            width: 100%;
+            display: block;
+            border-radius: var(--radius);
+        }
+
+        /* ===== COUPON SECTION ===== */
+        .coupon-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            text-align: center;
+        }
+
+        .coupon-card {
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.1), rgba(255, 209, 102, 0.1));
+            border-radius: var(--radius);
+            padding: 50px;
+            color: white;
+            max-width: 650px;
+            width: 100%;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+            margin-top: 30px;
+            border: 1px solid rgba(255, 107, 53, 0.3);
+            backdrop-filter: blur(20px);
+        }
+
+        .coupon-card::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 10px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            top: 0;
+            left: 0;
+        }
+
+        .coupon-code {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin: 30px 0;
+            letter-spacing: 5px;
+            background-color: rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            border-radius: 15px;
+            border: 2px dashed rgba(255, 107, 53, 0.5);
+            font-family: 'Courier New', monospace;
+        }
+
+        .coupon-desc {
+            margin-bottom: 30px;
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .copy-coupon {
+            background: linear-gradient(135deg, var(--primary), #ff8c5a);
+            color: white;
+            border: none;
+            padding: 18px 40px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 1.1rem;
+            box-shadow: 0 10px 30px rgba(255, 107, 53, 0.3);
+        }
+
+        .copy-coupon:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 20px 40px rgba(255, 107, 53, 0.4);
+        }
+
+        /* ===== PAYMENT SECTION ===== */
+        .payment-methods {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-top: 50px;
+        }
+
+        .payment-method {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: var(--radius);
+            padding: 35px;
+            text-align: center;
+            width: 220px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: var(--transition);
+            border: 1px solid rgba(255, 107, 53, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .payment-method:hover {
+            transform: translateY(-15px) scale(1.05);
+            border-color: rgba(255, 107, 53, 0.4);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .payment-icon {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .payment-method h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: white;
+        }
+
+        .payment-method p {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* ===== GPS SECTION ===== */
+        .gps-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        #map {
+            height: 450px;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+            border: 2px solid rgba(255, 107, 53, 0.3);
+        }
+
+        .location-info {
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: var(--radius);
+            border: 1px solid rgba(255, 107, 53, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .location-info h3 {
+            font-size: 2rem;
+            margin-bottom: 25px;
+            color: white;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .location-info p {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .location-icon {
+            color: var(--primary);
+            font-size: 1.5rem;
+            min-width: 30px;
+        }
+
+        /* ===== CART MODAL ===== */
+        .cart-modal {
+            position: fixed;
+            top: 0;
+            right: -500px;
+            width: 450px;
+            height: 100vh;
+            background: rgba(26, 26, 46, 0.97);
+            backdrop-filter: blur(20px);
+            box-shadow: -5px 0 40px rgba(0, 0, 0, 0.4);
+            z-index: 2000;
+            transition: right 0.6s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+            padding: 30px;
+            overflow-y: auto;
+            border-left: 1px solid rgba(255, 107, 53, 0.3);
+        }
+
+        .cart-modal.active {
+            right: 0;
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .cart-header h2 {
+            font-size: 2rem;
+            color: white;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .close-cart {
+            background: none;
+            border: none;
+            font-size: 2rem;
+            cursor: pointer;
+            color: rgba(255, 255, 255, 0.7);
+            transition: var(--transition);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .close-cart:hover {
+            color: var(--primary);
+            background: rgba(255, 107, 53, 0.1);
+            transform: rotate(90deg);
+        }
+
+        .cart-items {
+            margin-bottom: 30px;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            transition: var(--transition);
+        }
+
+        .cart-item:hover {
+            padding-left: 10px;
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .cart-item-info h4 {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+            color: white;
+        }
+
+        .cart-item-price {
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .cart-item-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .cart-item-quantity {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .quantity-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 107, 53, 0.3);
+            color: white;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            transition: var(--transition);
+        }
+
+        .quantity-btn:hover {
+            background: var(--primary);
+            border-color: transparent;
+            transform: scale(1.1);
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 30px;
+            padding-top: 20px;
+            border-top: 2px solid rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        .cart-total span:last-child {
+            color: var(--primary);
+        }
+
+        .checkout-btn {
+            width: 100%;
+            padding: 20px;
+            background: linear-gradient(135deg, var(--primary), #ff8c5a);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(255, 107, 53, 0.3);
+        }
+
+        .checkout-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(255, 107, 53, 0.4);
+        }
+
+        .upi-options {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .upi-option {
+            width: 70px;
+            height: 70px;
+            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 1px solid rgba(255, 107, 53, 0.3);
+        }
+
+        .upi-option:hover {
+            background: linear-gradient(135deg, var(--primary), #ff8c5a);
+            color: white;
+            transform: scale(1.1) rotate(10deg);
+            border-color: transparent;
+            box-shadow: 0 10px 20px rgba(255, 107, 53, 0.3);
+        }
+
+        /* ===== OFFLINE NOTIFICATION ===== */
+        .offline-notification {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background: linear-gradient(135deg, #EF476F, #ff6b81);
+            color: white;
+            padding: 20px 30px;
+            border-radius: 15px;
+            z-index: 3000;
+            display: none;
+            align-items: center;
+            gap: 15px;
+            box-shadow: 0 10px 30px rgba(239, 71, 111, 0.3);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            max-width: 400px;
+        }
+
+        .offline-notification.active {
+            display: flex;
+            animation: slideIn 0.5s ease;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(-100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: rgba(10, 10, 26, 0.95);
+            backdrop-filter: blur(20px);
+            color: white;
+            padding: 80px 0 30px;
+            border-top: 1px solid rgba(255, 107, 53, 0.2);
+            position: relative;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .footer-col h3 {
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            color: white;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .footer-col p {
+            margin-bottom: 20px;
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.7;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            transition: var(--transition);
+            color: white;
+            text-decoration: none;
+        }
+
+        .social-icon:hover {
+            background: linear-gradient(135deg, var(--primary), #ff8c5a);
+            transform: translateY(-5px) rotate(15deg);
+            box-shadow: 0 10px 20px rgba(255, 107, 53, 0.3);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 15px;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+            transform: translateX(5px);
+        }
+
+        .footer-links i {
+            font-size: 0.9rem;
+            color: var(--primary);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+        }
+
+        /* ===== INPUT STYLING ===== */
+        input[type="email"] {
+            width: 100%;
+            padding: 16px 20px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 107, 53, 0.3);
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        input[type="email"]:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 20px rgba(255, 107, 53, 0.2);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        input[type="email"]::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        /* ===== RIPPLE EFFECT ===== */
+        .ripple {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(0);
+            animation: ripple-animation 0.6s linear;
+            pointer-events: none;
+        }
+
+        @keyframes ripple-animation {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+
+        /* ===== RESPONSIVE DESIGN ===== */
+        @media (max-width: 1200px) {
+            .container {
+                max-width: 1140px;
+                padding: 0 30px;
+            }
+            
+            .hero h2 {
+                font-size: 3.8rem;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .gps-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            
+            .footer-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .hero h2 {
+                font-size: 3.2rem;
+            }
+            
+            .section-title {
+                font-size: 2.8rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .menu-grid {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            }
+            
+            .cart-modal {
+                width: 100%;
+                right: -100%;
+            }
+            
+            .hero {
+                padding: 120px 0 60px;
+            }
+            
+            .hero h2 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .section-title {
+                font-size: 2.2rem;
+            }
+            
+            .footer-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .container {
+                padding: 0 20px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .header-actions {
+                gap: 15px;
+            }
+            
+            .hero-btns {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .payment-methods {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .menu-filters {
+                gap: 10px;
+            }
+            
+            .filter-btn {
+                padding: 10px 20px;
+                font-size: 0.9rem;
+            }
+            
+            .coupon-code {
+                font-size: 2.2rem;
+                letter-spacing: 3px;
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Scroll Progress Indicator -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- Cursor Follower -->
+    <div class="cursor-follower" id="cursorFollower"></div>
+
+    <!-- Space Background -->
+    <div id="space-background">
+        <div class="stars-layer" id="stars-1"></div>
+        <div class="stars-layer" id="stars-2"></div>
+        <div class="stars-layer" id="stars-3"></div>
+    </div>
+
+    <!-- Interactive Floating Orbs -->
+    <div id="interactive-orbit">
+        <div class="floating-orb orb-1"></div>
+        <div class="floating-orb orb-2"></div>
+        <div class="floating-orb orb-3"></div>
+    </div>
+
+    <!-- Header -->
+    <header id="mainHeader">
+        <div class="container header-container">
+            <div class="logo" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+                <div class="logo-icon"><i class="fas fa-utensils"></i></div>
+                <h1>HAVE A BITE</h1>
+            </div>
+            
+            <ul class="nav-links">
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#coupons">Offers</a></li>
+                <li><a href="#location">Location</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            
+            <div class="header-actions">
+                <div class="cart-icon" id="cartIcon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">0</span>
+                </div>
+                <button class="btn btn-primary order-btn" id="orderNowHeader">Order Now</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h2 id="typed-text"></h2>
+                <p>Experience Hyderabad's premier culinary destination where traditional Indian spices meet contemporary Western cuisine. Every dish tells a story of passion and craftsmanship, served in the heart of Jubilee Hills.</p>
+                <div class="hero-btns">
+                    <button class="btn btn-primary" id="viewMenuBtn">
+                        <i class="fas fa-book-open"></i> Explore Menu
+                    </button>
+                    <button class="btn btn-outline" id="reserveBtn">
+                        <i class="fas fa-calendar-check"></i> Reserve Table
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Video Section -->
+    <section class="content-section" id="video">
+        <div class="container">
+            <h2 class="section-title">Our Story</h2>
+            <div class="video-container">
+                <video id="promo-video" poster="https://images.unsplash.com/photo-1578474846511-04ba529f0b88?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80" controls>
+                    <source src="c:\Users\youtu\Downloads\674247_09efee7b7066f34514c73c9c8bc68dae (1).mp4" type="video/mp4">  
+                </video>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section class="content-section" id="menu">
+        <div class="container">
+            <h2 class="section-title">Our Menu</h2>
+            <div class="menu-filters">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="indian">Indian</button>
+                <button class="filter-btn" data-filter="western">Western</button>
+                <button class="filter-btn" data-filter="starters">Starters</button>
+                <button class="filter-btn" data-filter="main-course">Main Course</button>
+                <button class="filter-btn" data-filter="desserts">Desserts</button>
+                <button class="filter-btn" data-filter="beverages">Beverages</button>
+            </div>
+            <div class="menu-grid" id="menuGrid">
+                <!-- Menu items will be dynamically loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Coupon Section -->
+    <section class="content-section" id="coupons">
+        <div class="container">
+            <h2 class="section-title">Special Offers</h2>
+            <div class="coupon-container">
+                <div class="coupon-card">
+                    <h3>Grand Opening Offer</h3>
+                    <p class="coupon-desc">Get 30% off on your first order above ₹500</p>
+                    <div class="coupon-code" id="couponCode">HAVEABITE30</div>
+                    <p>Valid till: 15th February  2026</p>
+                    <button class="copy-coupon" id="copyCoupon">Copy Code</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Payment Section -->
+    <section class="content-section" id="payment">
+        <div class="container">
+            <h2 class="section-title">Payment Methods</h2>
+            <p style="text-align: center; font-size: 1.2rem; margin-bottom: 20px; color: rgba(255, 255, 255, 0.9);">We accept all major payment methods in Indian Rupees (₹)</p>
+            <div class="payment-methods">
+                <div class="payment-method">
+                    <div class="payment-icon"><i class="fas fa-qrcode"></i></div>
+                    <h3>UPI</h3>
+                    <p>Google Pay, PhonePe, Paytm</p>
+                </div>
+                <div class="payment-method">
+                    <div class="payment-icon"><i class="fas fa-credit-card"></i></div>
+                    <h3>Cards</h3>
+                    <p>Credit & Debit Cards</p>
+                </div>
+                <div class="payment-method">
+                    <div class="payment-icon"><i class="fas fa-wallet"></i></div>
+                    <h3>Wallets</h3>
+                    <p>Digital Wallets</p>
+                </div>
+                <div class="payment-method">
+                    <div class="payment-icon"><i class="fas fa-money-bill-wave"></i></div>
+                    <h3>Cash</h3>
+                    <p>Cash on Delivery</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GPS Section -->
+    <section class="content-section" id="location">
+        <div class="container">
+            <h2 class="section-title">Find Us</h2>
+            <div class="gps-container">
+                <div id="map"></div>
+                <div class="location-info">
+                    <h3>Visit Our Cafe</h3>
+                    <p><i class="fas fa-map-marker-alt location-icon"></i> 12-345, Jubilee Hills, Hyderabad, Telangana 500033</p>
+                    <p><i class="fas fa-phone location-icon"></i> +91 99595 29675</p>
+                    <p><i class="fas fa-clock location-icon"></i> Open: 8:00 AM - 11:00 PM</p>
+                    <p><i class="fas fa-shipping-fast location-icon"></i> Free delivery within 5km radius</p>
+                    <button class="btn btn-primary" id="getDirections" style="margin-top: 20px;">Get Directions</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="content-section" id="contact">
+        <div class="container">
+            <h2 class="section-title">Contact Us</h2>
+            <div style="max-width: 800px; margin: 0 auto; text-align: center;">
+                <p style="font-size: 1.2rem; margin-bottom: 40px; color: rgba(255, 255, 255, 0.9);">Have questions or special requests? Get in touch with our team.</p>
+                <div class="contact-info" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px;">
+                    <div class="contact-item glass" style="padding: 30px; text-align: center;">
+                        <i class="fas fa-phone" style="font-size: 2.5rem; color: var(--primary); margin-bottom: 20px;"></i>
+                        <h3 style="font-size: 1.3rem; margin-bottom: 10px;">Call Us</h3>
+                        <p style="color: rgba(255, 255, 255, 0.8);">+91 99595 29675</p>
+                    </div>
+                    <div class="contact-item glass" style="padding: 30px; text-align: center;">
+                        <i class="fas fa-envelope" style="font-size: 2.5rem; color: var(--primary); margin-bottom: 20px;"></i>
+                        <h3 style="font-size: 1.3rem; margin-bottom: 10px;">Email Us</h3>
+                        <p style="color: rgba(255, 255, 255, 0.8);">info@haveabite.com</p>
+                    </div>
+                    <div class="contact-item glass" style="padding: 30px; text-align: center;">
+                        <i class="fas fa-clock" style="font-size: 2.5rem; color: var(--primary); margin-bottom: 20px;"></i>
+                        <h3 style="font-size: 1.3rem; margin-bottom: 10px;">Hours</h3>
+                        <p style="color: rgba(255, 255, 255, 0.8);">8:00 AM - 11:00 PM<br>Every Day</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Modal -->
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-header">
+            <h2>Your Cart</h2>
+            <button class="close-cart" id="closeCart"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <!-- Cart items will be dynamically added here -->
+        </div>
+        <div class="cart-total">
+            <span>Total:</span>
+            <span id="cartTotalPrice">₹0</span>
+        </div>
+        <button class="checkout-btn" id="checkoutBtn">Proceed to Checkout</button>
+        <p style="text-align: center; margin-bottom: 10px; color: rgba(255, 255, 255, 0.9);">Pay via UPI</p>
+        <div class="upi-options">
+            <div class="upi-option" id="googlePay"><i class="fab fa-google-pay"></i></div>
+            <div class="upi-option" id="phonepe"><i class="fas fa-mobile-alt"></i></div>
+            <div class="upi-option" id="paytm"><i class="fas fa-rupee-sign"></i></div>
+        </div>
+    </div>
+
+    <!-- Offline Notification -->
+    <div class="offline-notification" id="offlineNotification">
+        <i class="fas fa-wifi-slash"></i>
+        <p>You are currently offline. Some features may be limited.</p>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-col">
+                    <h3>HAVE A BITE</h3>
+                    <p>Experience the finest fusion of Indian and Western cuisine in the heart of Hyderabad. Where every bite tells a story.</p>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-tripadvisor"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home"><i class="fas fa-chevron-right"></i> Home</a></li>
+                        <li><a href="#menu"><i class="fas fa-chevron-right"></i> Menu</a></li>
+                        <li><a href="#coupons"><i class="fas fa-chevron-right"></i> Offers</a></li>
+                        <li><a href="#location"><i class="fas fa-chevron-right"></i> Location</a></li>
+                        <li><a href="#contact"><i class="fas fa-chevron-right"></i> Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Contact Info</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-map-marker-alt"></i> Jubilee Hills, Hyderabad</a></li>
+                        <li><a href="tel:+919876543210"><i class="fas fa-phone"></i> +91 99595 29675</a></li>
+                        <li><a href="mailto:info@haveabite.com"><i class="fas fa-envelope"></i> info@haveabite.com</a></li>
+                        <li><a href="#"><i class="fas fa-clock"></i> 8:00 AM - 11:00 PM</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    
+                    <h3>Newsletter</h3>
+                    <p>Subscribe to get updates on new dishes and special offers.</p>
+                    <input type="email" placeholder="Your Email" id="newsletterEmail">
+                    <button class="btn btn-primary" id="subscribeBtn" style="margin-top: 15px; width: 100%;">Subscribe</button>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2026 HAVE A BITE. All rights reserved. | Designed with <i class="fas fa-heart" style="color: #EF476F;"></i> for food lovers</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Main JavaScript -->
+    <script>
+        // ===== INITIALIZATION =====
+        document.addEventListener('DOMContentLoaded', function() {
+            // Register GSAP plugins
+            gsap.registerPlugin(ScrollTrigger, TextPlugin);
+            
+            // Initialize all features
+            initStarfield();
+            initMap();
+            initMenu();
+            initAnimations();
+            initCart();
+            initEventListeners();
+            initOfflineDetection();
+        });
+
+        // ===== STARFIELD CREATION =====
+        function initStarfield() {
+            function createStars(layerId, count, size) {
+                const layer = document.getElementById(layerId);
+                for (let i = 0; i < count; i++) {
+                    const star = document.createElement('div');
+                    star.style.position = 'absolute';
+                    star.style.width = Math.random() * size + 'px';
+                    star.style.height = star.style.width;
+                    star.style.background = 'white';
+                    star.style.borderRadius = '50%';
+                    star.style.left = Math.random() * 100 + '%';
+                    star.style.top = Math.random() * 100 + '%';
+                    star.style.opacity = Math.random() * 0.7 + 0.3;
+                    star.style.boxShadow = `0 0 ${size * 2}px white`;
+                    layer.appendChild(star);
+                }
+            }
+
+            createStars('stars-1', 200, 2);
+            createStars('stars-2', 150, 3);
+            createStars('stars-3', 100, 4);
+        }
+
+        // ===== MAP INITIALIZATION =====
+        function initMap() {
+            mapboxgl.accessToken = 'pk.eyJ1IjoiZGV2c2FtcGxlIiwiYSI6ImNsaXAwNmtiMDAxeTQzZXA4ZGtwc2E5cGEifQ.v0pJjX7O7yE7XqBqyfS3Hg';
+            
+            const map = new mapboxgl.Map({
+                container: 'map',
+                style: 'mapbox://styles/mapbox/dark-v10',
+                center: [78.4064, 17.4344],
+                zoom: 14,
+                pitch: 45,
+                bearing: -20
+            });
+
+            map.on('load', () => {
+                // Add 3D terrain
+                map.addSource('mapbox-dem', {
+                    'type': 'raster-dem',
+                    'url': 'mapbox://mapbox.mapbox-terrain-dem-v1',
+                    'tileSize': 512,
+                    'maxzoom': 14
+                });
+
+                map.setTerrain({ 'source': 'mapbox-dem', 'exaggeration': 1.5 });
+
+                // Add marker
+                new mapboxgl.Marker({
+                    color: '#FF6B35',
+                    scale: 1.2
+                })
+                .setLngLat([78.4064, 17.4344])
+                .setPopup(new mapboxgl.Popup({ offset: 25 })
+                    .setHTML('<h3 style="color: #FF6B35; margin: 0;">Have A Bite</h3><p style="margin: 10px 0 0;">Jubilee Hills, Hyderabad</p>'))
+                .addTo(map);
+
+                // Add navigation controls
+                map.addControl(new mapboxgl.NavigationControl());
+            });
+        }
+
+        // ===== MENU DATA =====
+        const menuItems = [
+            // Indian Starters (10)
+            { id: 1, name: "Paneer Tikka", category: "indian starters", price: 280, rating: 4.8, desc: "Grilled cottage cheese cubes with spices", img: "https://images.unsplash.com/photo-1565557623262-b51c2513a641?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" },
+            { id: 2, name: "Chicken 65", category: "indian starters", price: 320, rating: 4.7, desc: "Spicy deep-fried chicken bites", img: "https://images.unsplash.com/photo-1562967916-eb82221dfb92?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" },
+            { id: 3, name: "Samosa", category: "indian starters", price: 120, rating: 4.5, desc: "Crispy pastry filled with spiced potatoes", img: "https://images.unsplash.com/photo-1601050690597-df0568f70950?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" },
+            { id: 4, name: "Vegetable Pakora", category: "indian starters", price: 180, rating: 4.4, desc: "Assorted vegetables dipped in chickpea batter", img: "https://tse4.mm.bing.net/th/id/OIP.VGMFDWP72PjuEWse5MxQAwHaLH?rs=1&pid=ImgDetMain&o=7&rm=3" },
+            { id: 5, name: "Tandoori Chicken", category: "indian starters", price: 350, rating: 4.9, desc: "Chicken marinated in yogurt and spices", img: "https://images.unsplash.com/photo-1626645738196-c2a7c87a8f58?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" },
+            { id: 6, name: "Aloo Tikki", category: "indian starters", price: 150, rating: 4.3, desc: "Spiced potato patties served with chutneys", img: "data:image/webp;base64,UklGRq4yAABXRUJQVlA4IKIyAACQfwCdASrAAL8APnkukEgkoqGhPf5tUJAPCWgAwNO+K6eNPuvN85T7bvmcTB6J7Z30v+x6v/MP59nmp8331If4P0kuqT9DvphP7550eAY7y/1XgT4/vlX71+Q/uQ4N+vrUL7086X8v3m/JHUC9x+dP+L2Jm8/7/0Avgr8X5vX4PmT9rfYA8nv+14FP3//pewD+kvRX+wvOJ+w/7v/7e4J+wnpv//X3E/uf///dQ/Zb/6Ns4UR52SdakhLvJVdvegGazTr3EknqoD/vyyPFdpPktq83r3GpHFSR5y7gUjtOy+hmXOeT9CMTLL2OFDFGZ24NJddmwQSwED5LfjZ40TtxBU099jCRb9g87PDbsF1Pr5e3Xs1D6BUmQV57yi3mJtD8TzZq2v4WL5QcAOapTeayyYjpRevOucoJnyGI/E2P8PZkoAQ+wvun4fwp+y6hCnhzDE4+DwzFd3UOR0aOx/cxv/ncc+n4zPsiKejnH5LX7ywHuK0ZR/3TXG0bphE86FUeLITcyM8b9jDPoF3se1s4GanLIIx1q37RLdiwtN+xhesh/0sQd2LEGPcuC1vC4zZ9LfUv0PSXwcs485S5nGza6fjQ7ynknx+067S+6Fd7EMXOhRSzUTKyK/Nfws7c7kzf6K5sk9E/jHwBSkPWiukIS6myY/hBPSSwTzJwsCPym3y19I9bTMPksR+2qy/dLQT+c3FIuBje1/HdOtVrEE8I5Rav91zeYj6WFBoATtnQD8zCIk9UnfD45lvM89bYCyEeEF2mMPBP4BBzb1SrwBMjuAgfVG3OTyIl5UvMAXtP91i6/jVLEATlNDGKclk7l+/qvM/VGMYTm4QyYWMaCJTBdRwlfUyWcQGehI24jcICWLKFyzi3KdRP6kV1Pc9nsrt7RN+KlCI9nANHz5rNJHuXiS0HqG/HWXLyGEypkQmP5uaPxEqFwebOUogKkZ0Zkh6Ylx5nvMtfvYeHhpuTLlYLqfYNvfB23dWsp0mVgAH8jRe32keqaxINmopmze96UW2gye60zfGVqeCut2Gl7FRrIFBl3Fgl7pMIvWAqQpsCVFqNUcz3gg3y5YqtzCQzRIFjkAfiRea/3WGro1wa7jkOJbWSpLzdKeCmWmn6QfRVD5P8C0tHXK5JHxpXao7nydjNds1iCNX79HfPHeVP9i30l+opBisQHYquR7YTroxkeI/0RqIm1X145jhmZ6jnQ+0RyIjT0LpIvGOrl/vVm7caTS7cGpIMNcDLqo4o/ySJ8EQta7sTNRaaF1v2Qt+1D/7nvWopsYPKHdkagHR0QxblXlwmxky1HKjI05o/u/ALjKX0+NzXqKuX5iJw5RjwJ6nYEClgQud8reuPiqsSuDGWjoeEHoAA/voOmsxDa867IXl9bVd/iFwc1QZWPsc698vRzEOMhDrxWtg3lG5zvXz8u95EN/3okLH+pR7qmUKVzMtQ9/zLRJ//ZjS5OJ2yH1rDD3+xCUzCPUkH/wvk1YIk3RSL8bECH5mqTm6+FkFVjs9fCy9w4j//mkfzz5K6aoAgwlE2/zHWTpYLbnEpBDkheSChS1J9k0pglQwRMcEsM1iX2/hv0mJzje0FFkM0yMu+p+ykggwWgcVn4/dKsxoBAXrnOTWoYfsKiRIRyDnP+Ds/hpNoHNPT1CzVg8hGM8lgmwUVnmrZXv7Wc6+Z5UQMRB45XYKljlF5FL9U7P5iOvMT3mIpfjFNkpjGJ4ECuE0O6vLL+ra1cPiexjdXdSBLJJ1xqb2QLCV96RjtSWse9SwAl45aniWfMiifcHtRK01HyEwcpmk10x9OJ/EuKzgbuLq/N4zNsnymjo8TgLgG7I3N4qgCvFCmyt+MgnpjTjwRHCtpkmJ9eEGXXIyCgg1Tf6oBCiCnIeNImGgKtltrEaI2IyQmbAYX0agr/pZAaVvqNWpF/eLxcc4ClylpFwpROYYON189qoaFfLk1w2jQGs2So52We6E2ddJl8GnBTfG0C9G2QDP2oHp9gkFFzugKT4fW8qCDeMpKXv+dmN2g94f2w9C/V+ZilPvaaIb33WSjDeu7EFN7w/B7Jav1BRXEpFPuwSBrW+eg6ehYI9akT4K62tKZr1pOq9g7vjDLE44QylkU8M/pSsnkcCndHN0BO+BWhkJVHtbff2ZsBCwgD99gebIqNXmxm9i9N3zqTHHNO8gV11KmtIHkggspZA58NhQs2M3cybsLvVord/HN0hgrl0ZANxEO20m7jPHQJRyiDRfMO3wPDp6KIL0sBu+rwh9rBcyedq6NJsVRYbpbhwrhcTvqC5yCYat4LUsK14G3niQGdMKRZON9/CG9CjLCe/tt1DwSz2Mz7BGIIG9iJZ+N9Q95O/xH3H3NXi42OiMy0TjzDX3QZYUh550GFeZtWMgC1WsjLpdsCx1sk1JSyl/qqflNrT6klCWioOJXJk1wPShrdBhMdti7glvTq9LsC2saiQZwtrpTr9/M9pUuNKjTcO6BuRILSpZvevmIR9Fq8lMJMUbc+emcMFhvnnsubaCMzfwsD4WN5XWIj8HsT4s7OF1HK69AnJKrUDZiOscn0QgrintS9nBvk6B8IJB5Iq3o13LuJ9KewSG5AQAL9eRd0VyptTdt2elKg12hUn/ggwX7O01C95I+k/NxgPJo+hVQcYT900q9imTIlOpJ4wvtnDuFgo4MuaEL+x/T6GfBCWJXVWa+NMvLgpuL1Lci4FzOygER9ADkxjkSRJmKSH2Oi8/yU7fjNdKehb4PXZ7qa0g4N1zNH4SZF7FGpF2/JXvCv5/wka7WlTBp2oiAxJ1BlJtUmD/KPd46aohu278STsTA4S0opjuwWxGlIoGy0BgZSbmyoyyzAAXv9x9Z01tOFjqnZSc+ZyNZgpj3XOM1DOaCijsi1jc52lo7KRVlymXwkanFXPmCqOJabk3CJSTd5gFRNDAYKI2s3bxTe71yKqt0l/ebYeo2uJhE7DRYPkng+aXZnP2FswQ3WyIkQMi5ZOQIteDPatdMlzHSSGhwBDXqAec3jqj2OqBlD3EL7oWjOh2RrWIUw9x/QIgu7otEqOr3YpKg8mPx/kQYiC1cw8ke+mB61985TG/z4/Xxo8SsvRq3w4mk40XdAZIPBe1Blw/kKQoHzOXfkOsF29506HHu2LRWmsGSjqXXFXoBhq3p5KOvUlVOJY7IiD5Bcq/QNOq3Agpax+fiLZB2CiM2+5rSH0x9cT6HVQFAaus0/vk16tn66YpTLN2MBBSvlUecUJckIfKdgkjFh+f7YN6D7v1u3SDIr0W+9XNCDjg3Wex0Nv+BqIvdr3VNyc1Igqzvi2y+cfcsbWH9wTDKjAUQlRdYJFw3eokDS6Haj3gKQZEKinjPeXSLp76Wj870Ehz07lTU6LpO/zSTR26uLiyaGsmXu0wT5/smGLTs72L8n/18zTGsXF1xLilAEijEWIptMeCM4d5cjqpiANGQnMJRYcIHdTpydyQNlGCeT40fQYzL5pBQ2HZC/oKnd+Mcsl+Lk2rb/gvZ3CVimVmm8bquXbbpuCAG9OSQfQ2MUCKpp99Tds6U2JOEbokhgvAO21lG01MStuWVIsiWqeX1d0l775uZQvymFEvIWdsAgxTqlezi+fxE0BJDLMsF5wmB71kfnyoxC7RtpD9gmxyIwaI2jpnD1McN7N30o2eZa63r6BYWB/KI29X/0iIuiBtSJTgDBQZ3xHIPzqASTMXJrR06h4J5XnGx9SmPdqoeMQ7dvq4W94f8/hxL+SnwbvbI5b7tyYs2pR6/fQKaDk+DO/aOQd67envHWvIJffYoUsfriqRPQfORRa7pAB0gDY4H4V5Qn4AnXSWALicJWJptVEH8WkNiNHYeEph0RSpVkDgFxz+605jIPw3psQHygYxRCa1Wca/FRKlkexfwtBK0B/V+nnBKEuxMxFZpUJmCcmM3156RYTgW1h46t1Tp7g8eTQaG4akUwqmlt2NGndrCqbQD7oVY8wfXjIlj9T5n2euOmOWQB+1UNXynzht/AUxZN4IxNoYRogDUZObJqjPYpJywGmB5hMZFAKHTIBh1Xbsvhu3xu9+gclytzc2GaGmpTg0LRo252QFHHtouaiMb1yDnVYbkDeB/VhQUL7uETFs+pk4bF+AB5j6VileuZExZ8xqW5cvIk4nEmFnMCi6eA4fEUW7sL1vj+4YpzTUgVsHaP4v8NAej/4EDiQmTKiXhINMQD6H5jxAizmESSsbWDZFg2YfM2vkbc7xGg9YRqVp+dJJq8o7hfkLqYsYGzxh+r1EBcOgXJIyBOFuI5oJ2799QpX079pEoHV1yMUCZiGlptxAevemc+TcByFo4HeQMMzkZNsPOAztYcZRlSqZAzsegjDPwOxKa2h9Df3g0S9VmulgC22T/5GTeWwcyKxG+sJyUebDqObMwc3N+CmHCE4AxxjTTfr/sELRJ6Xfoi2LG4cXtkL28e9Ml7bPoFgvD1ZoW8NyZM2bCy2Igh4kTtC9n+lypvJXEpEvqEbszNsWLeQ44cFaivfv5JRAa5htjoNlXYn8ts4VLrmwRx9b5megrhb5D5tDSy+LPlHX7Me++cBQU8H/8r1FTzJ5/Vbzrvr8mnKgIHiqdzyDwbQgUhyp/LSIr054CKv486QqBdrSoVYL5+Ji7tUIBGT5LZSznIyrHQ0atvgkyeDkpsWNGTrJwA933oObDYOF7IqGRs3OFgZ6eDZXjiqBHKsuQ2y5goDz5JjPTYNivDBviIfGaQKleoGrd3/5eaE5Yc/5l9Qtw47Owz2Bm6eCHDfm43VmrFJbiztxPLLyzftdIN9AQ8nUkfwDED532Aem20Cc1CLoT/TZ6HnWs4iQ9rEjr81Mu2i8kltMdkSVP7uwFqsnQzVcAPTaBvD1ZUsR3yUz2n0tSwALjKT+Xu1y0+1iZzM0ecqjJxtzA/j/khAynjO/6TWtlcv17fbPwLuLCIhB9eMtiHqIhAUwy07vF91V18N+Vqkqdcct8G8YJM/bzi5V8KRZtpUdkObNJrG6gYmJIHK0o7jfVXdaT4/MqxkDFtEy1eOY4v8FTjYSJKhv34Eb0cUwcHymcXCfXQBM20h9zvzUBYXDi0QNTALPyaSCjPE2UCrHUJvZbTNct+20TOrKHKewESo1p+sgRRcGIPbzJWRbCaEqc8wVo1CNxh2gXBgAJspcokpcomkrLfVZ5MmZeVc5Ior2qKybMHNlqi9/H8Aqkq1zfkJDUZ/emyM8jcP6xLdLgoo5g2PpLI4D3uSUhtx73Jz0qIqwbqj25g+Ft7k+OScxXtCPCRPUXUZKgTX1zNslFWL6nazd8CgVW16Q4K6Ce2eFJiqloiD5VjlUcKnoc+YJHi4X9ZQfD65U6QBSYjTaHXXX6RpEjBW++k8YZ0aekrzLByTlHlL7dsR4mMidBaDTbsqZm65U+FD/lhcZD3POxIjPTdEHL8idb5KFtkR+OyRoZl8+hBrdMBeq07J9WYt+ugRfckam5CWSaBmkEVOJ32y8GexLE0oPj+94SNMf+rybPeh2OxNz6Nq64+UI02x1yPk89FlpX3ioak4n7BCW9SAIm4DnJOaBtOEpRSS6MW8lq3Db6afzPXN1YcwzX34N2lWq09uzTa2VQrjLwRRmgOUpP0ejmBZJ5QVXiWYoChPk+oiCM8PQXDm2zcdJwW4a4Ni6ANSDjXpNvePn3svmEac0GMP60ElzqySsSEjMd1iynZSgyl3WdRBqT8D/FxMwhIt9xiihhpnBsW1S+kXxEd43cysZVoM+gwjJ1BJ6zQivRWqwXWYhmGESVZetRR3e/tomojGU6vZVCYgAhk+1vdAcwRyooJLF6bhh3g5lvDurws/h90BHfqqjF1GqXi7lx0DDSIG+ERsZQZZw9TV/GeLuP320DpJ/1l+JjhyF4Z4mPM2IHYb90vhk7NkgEAGHzyzpmeIQb5ZiesXvmAEL+zLpbjyXPjLuGvCgr1Q7Aiyp4YimvkOhsagCuxjeCY0JFnSZpEXKU4QyS5Hee7iBDEmxlUpS1yOBeY0bUsj2xjTkA62Yn7oqafYpxpC2OAhFYtzJlNK3KMoOdBLajDsc9r+VrqGGMpCDOlL0v0cQU9U82+lW7bu8oQthBz0YzTLba/Lth+KYsEnqXVYBoKqGSvH+BFTH4JlgKT3cS3fHOLlXxCyoxN3JGjZZSUfZzI8rj36tMsklxLh59b13rnFpgt4fcFdqzEf1ScWhOTF3euMAnuOeYgCdb1m5veP8Jljqaml3oRdDlHhFP1q3bN5mHRk8PmXVCF0L1ffCYgBgYSvB2kbjp1c9SLw0eQ8m1Pc5xn90f6mKbFyi+SouWcdg0VJ93Xe8bBSy3z4QtN77Cg5pFBlOH/n0wbNjv/V126iVx157IUMIV6xejjCpHWWLnR28z0FIqBACW7QCiEF9dxvYY5CPywfQ6OjjfhAAAUWjAUkFLNHVYagIht4h0I3aZ4HRGxjZszElzgAGGZY7l62uG7SugxJ8uHJRI9hM2sWuSHZUFsRl6jXiHQTRUFOeE2RT+cQezTSTliharU3KEXWVaizDUn6FZglkIcKssHIotCFGiScodBmb8MWE4ZbJI2avpKBaPVXs1slzcCDoUFfO5LvZWPmovv3Xa/V1ML7lzYjOkQhXFIf0F8hxBtg6MHSKRpnH0RjdKZYtO5L6AdP523pn5YzLDIuxzW5hVT2NjAHmXIX5YRBZrltRyZ/8rKOaB6x+6ov9n8uuqOcm3GrLnfSxM/0cznYOhFOsyOyZyhkNZ6+GCGfJdyg6RjpxUS6R2aZSn2QFJbckykII51P9qxg6y00Tt7m8MBX3vM3TltpRt7YE0wnQPlrSzo/wiVNJKupyeuw3m/QinI9TK6QzaO8aW1U9jDrFGr/6+xhJWspob1g+lgC4OHHimT+gugiAUMvtUjABW6/lJhXtTi73H+kRHpire464NkCpLSSQuTe2fSq1U4yhhbwvXwL+c1CRLu8Pbkx2MICXwjyLiHFRxkXegsmmwsx640j918sj/X4Nl2Z7g6Y9Opvqbfb2xKd039dHMj+HhfPhgLR0i5mxUDS+lPTuqghFs/3gi85E90dr0z/nGu0Tqf9nIDg91bJW/85mBBWuq6wplBUFZPkpjyaQgSVM91wo5EtqzxwZrPEGM6rdc9uO/vZUavbebLIl0bVs0G5ZM8ddxW1yECvsvLNFLOk/sQ4uAcz+J66mz4iShs2STVlJIP8bKD5VToHDgdIyiw/2O6OROXh2iMMmf6XN0yvu+dYWYP+M9/01AYcVMpaPrHmb+kEq991mmliNbJ3MkiU/E6/yFzh1PwE73Hao314VF5UMnTuc76w/300+bxVMehsA/wqfA42vr0I7+gjJXk9KG7v1l86hyjixGhm3C4oTh2SF60RDmHVgPcGi07872y7VDVRrCpk34osNlbl8n8T9y75k3R4y09V+8lm15N6El6yLOFG/pdWsMAScXyMD4tGOHAR5dQaXl6aMetd3VrAGT+DJ/+n6e8v8kT/4aosePx2YMq9bknL8ibM2zlFoyamwN9jeskEBCWrNj1/YA0uhqpVQm5vjhTSOG4kTbGB4kVZ8tgOqM/k4GSP1tTS9UxvkIh2GM3GN/P6v5RE/EdYf2KahYVLtnSHWo3PH11N4Mevy+ZVMfS0vlNS4/nrka9sZMea4it7uouRSVDgjDlpBrWSYuVYIf28vZEso73enVIYKb5dVUe+F8A/2UaAJksCHxH4poCYBFO61RNHOipAk8w95BXccQxPA4mEJZoMnM9UGuEIL1N6fGs5PTmKAkf/rfi0yKlgC5dizCRp7QSoXfIjKtofb5tGuy4k/WQdq5l8ABfSCo3Us1YeagM6z9IQARw3woTQZZ98/eSX1ceHoJefA9c3LqDa1d2RKiIb4yPyvap+dhMiftmoy6FDKGXF/jJHcOuhCJNkDPEb1hup2tF/Le7KjSJCw+PrmlJfS7OEtHTrjVcbqQ6itY8jc/BQSXOF55QSZ2cszO8dOnY4B/zjmshvLvuErCfwIM4S/NhVzoveFm5WHM49Xvts9iT9P8buytDcyBLx6ANyxl7qqssX79Zplx8lFebTkMyQibcTCPzK46P17du5S+IWhSmUt8eRH1x05fO5bmwOqVwKTJEN529Q6z72Oz7pLr6H1HVVKE39+PkuL1o7elVG0QDSzx/I8NAL2R2WpmerTCilMwrF1sZ8ufe9UeV6k6+X6tOLDv8e4V67mxDIUHf1ewzo9VX0+XSY6lMFnVxSb9LuC54PsLcpi8WLkglhWNagHRN9WUZY49a+HLinBLf0q0rQugJobCRYmG14ioepaOcE6y13ZDt2CGLJSTfc2RMbF/s41SuLiXH+9vj8uw8JUE1KjFPclQd5ILRs6JtaF1n8rrxeqy24yaUN0iEm0H3wM3EoJ0r3kVmX3/obdLsvISJuGyf0jQP0MjejWljn2KfwyWu74cyWX7qsmXQAnvu1VjIe7xNi9oryv/u11lL2KSBftoOVv/sz5Rpo9teoekP1yJvkxILgSOBuT1EpnvGDtADEuiF3riPckQz3lyqJsjcmgvJdb5OI12mwiedwvyLCnq5dpf9+dJeMCf3XsV2oWrzaNYCUZwu7+Fvzq6DoVY0CWQAVCNBaHY9DjjmtUcyszu245geMptG0mcYUOC6B1VhYAbX3A6LAhS+SORNworErLbWAs4eNpPradY8xBuO9Vc2cWxjK/Yzq069axcsmYGp0mev5Ks6xO6RuSg5s1E8cABNHGZcklJ1cBAPGIrcQWGOzcZ0xOovLUmasKccZyBenIQh/NT5m9S8FDtBR0ehgYNqPKBLOTOb0kOI0tnpiYK4NyvRvEMuwmGa8/bBk53gIrx4EZs/El4zbYmvGGgyB9a54dvEv32+Azs2ZyBsSYGN/MSpr3m5WYHUtr2h/tcLsyS8ifNq5Ca9e9lpwApCfIkAx5KzqHuDEIc9lOylwJJmcUPt6ro/4FOkI4KyPqvEuaVkGSUWsD8x0nIP/cMxUvjy9wh31EAAcCKTRIvokhvChtNuDWTIr5Tx6xHAJsMGCzjpZPmzpFhmOqsJU18BNkM/uMmFf8KWcd1h8SnpCZnfmOFf9GT8XQeXc4xCmjs0BrS3J0peErRljbOxTnvT9IIe0Tp6k6ttrW3FH5WS+HucFlSMt5P+ck0q+l7B+E7vYizP4WLz2WOrwwK38+AYCTM+G6ABPJKX6K7RJbZDMiX+pGwvxazOuXpVoYFFJpkDfqpktusyerj1l/65i4aJjFQPNcWsN3MbOfE9HeXuaIlXJ896rvFnmWgkUDnUgNIKXaW6oxk/uBLT9vQwLoua4nyFtGFUCobwnhNHvGuRvNhXqoe2Ly2ZQbbTN1K15zs32WL1e7iVAw73scZfts6LoBaPY0/6MODATXNQ4K/HhY9GW8HoUmsE8wNwljdFUvXOZSqiNXnViOjT3O5O05Dd2K6t4LEI3d3tO6p8vzy2WqTbK0xY9VyBQBv4bV0UW1toObVimH+ajAQkwJwXgvT6/0jKqb4IxyABsLHw3RUlonT/FykAQKVyWTU2l+dnEd+UyGLF6/mYA14EXxrVyk54N6A+E49LWRrA1ususwo12f0nKof1KeJJFa6mdjwNqwAsKgeHeOgr5YeRVkHdgV6XcN0LNS2alWRXY17j/dvg1g/Ju8waXEdnVRxoNDm9ZotfdTIMwfyCn8AVv/NvfTws0tASEsX7xYu+FNq529JJwdPTBuu68mnXuUsZ/dmfvjciejavcj8TNIGvM20KQA5jtzWhYX1W5/xIHvsnBckMH0bgcMfC0e/0YbO/1NtDowXZEOAgJC/YKhWPmNj7fIDeYWjxh2Y1/AP6uQpHIsow8mEwJ5kNKvhh9bzmZWCMZkSwFTFGMSvVzcZ/89oiYkXv5RSOXgC6IoYOFOreYG63w4QJf0U5fsDIzZum4lMDNXHq3n9sbToPGe2PkURMt/1zL5WBbbbzT/0kTI0laA9+APvkhFQ9tf2crNxQ0XsHbaV5pmEzDpDC/0ZjKTYClKWrg1l84efpNOji/HkWNg1SZKUBtp05paw2xo1Z4dga+nEn65jFKguO+XpR2UgGo2F3sXcrJKoO/4Mqenz4f+AuAR/pj42Kkxz0pFJLRgi8XbDYBmz+AhIljKUZ+fFKTKX/fNDvMOsQPTCTjjngnyEr+ogfdRuN7Dxs5KkJ6lxhPYGVz2r1AC2QfRXAwDLHtXsQwp28uzAA4TBOwJrD0mzaFHX0ede+MR9Kde9jcPphU63w2O4ZSPzPq9/BJxwJiYvU13Hfyz2CrRU9v08F6QYZL5wo1Px5GjKJaFz6YbdKIcCKiClmFBBd/6XuEt3weWhE4Kz6nGisq7+11+nX+XxE0vKPBGjrN+L3OWE1kAu+ePpihbHYPLT8h+ViQaI/X2JtvW+5KaT31qy4MOuETURNsuplIBX7bnoVc6JwhhmABGf4125Vp8mRK49ip4kcdoprfAZZSgwjHxPG52Lq83RG8rgqqyCEYmjzWMB4NNY26F0htXIbbcmky8/fGe6fVpJPTx70prOVkJQHUy3JI5F4OcXGzS5DTTEdy/qaZjOLIQl1x6N1D01s9mXfUXmTP3iyQdhASGbca/xQdY/gMrmZSYoNmd/63dmYEsNBe2WLFTN41A5g/38+Urn8jFWTn0rchIYAydUIY3SUxBIoucL8tOFruA1L4mFRYbpna2viE2ua5Ez6LOiTZxbMHXdWKPMZCu2/pksdu8Do8DVo7Q9wIQBlNeiDfDU/taUa7oWbnp6TkbQ49UGjIMSs2hvdXnk4yXQ5012PosI67569Xlu6ccMGD192NZXBODZ2Hjkpi1tiLH0lF4/U4wOQhzUm2KZg2GKTLr9BQ9aiareiS0XaVXOl5UESzm6IRX1t4CZ0S4nYCW0sAxwfb2B9jqqYKCfTfqESxyQ+MQ8nF6nW55X4RNnarhHdcEPRpx7algX1rHHCv3AltY2Ceh4NnGVsjuUjV3wsgIB0iY5dRCa6IGMXGTyP0m5eLzXGu8I7oiop+6ViQOskZ+AeQ3XR+dYhkQLiQ9PfSHH7+LRMGTZYFqu4ub9aFBMuR6CdabzcJncpQRIeKgphC1PYxgru7JrHbMZ/ceuH1N7vY6H24R2FGLBdKxM9zcZlBtqsdpnyYGdKtt0pS3r+K+mRabkMAfm5Nt+6rfihmlob/masAHZvuz8DADSfXbcIi64qrtWDLTsjkU2H2eq/giez5ViydZWfmVrG9tHbGem9psyB545ILYuDCAXpGUZnJoZ3JaNZQ0oZ6NKoAVf3lZvJjvxZgmSTt6vHW7SMIPWj8uurtb5IDcu4sNEkeCI6QuuSmkLiB477XMO1RTjN1cAjrWD7XCgoptaFSwNwMN8JxJ7BUErV4tjRIC8RmpirLFZ39VX6/wOWa+S8LpHv4ucbb+xGCekuDcSx6vMia/SJwgNhPW4CfVXzjuEkqxP6haPPxcyM9fs9wXfsKhN4MDAv/6IaJo/eekU0QQnCd+9IUEg2DemwpZBMd+YmxYlJ7UBJ+4jMOin6+GTAyLXO0qlZ89fZ1K9m8EELJmqETk4Soih/DAaoIr6X1sSyvVRwcHvmnSxdBVr4/tkHgtrOmhHh1FmfMJJ/fV+U7TqVJsmGimY0gF6IGVkfo8mFcGOZaVkWsZfzGNtTAwhgbL/GoXVWFPa9qFi1SvXDavYQIerWZNGNxVKmyWfuf6U+VQTl+rzyOhIIFlZjCk3PVUlL+72I6psZverNzea4wnaNGj7K4ldJUdgmkKQxiuI8sVw79HL6d0pGtwlMvqXI4M+bSVOYLt3WWmhUbdRNbCSZs6QUlxDPINirMflwgECv/mWRawhtzBrvlfXa/tkmOa+APB7B+gVbT9FTNNtC5OX0hqXBcbSWAxsC3xQwhSRTABE6zmVMcxOGAEzkvWWLSyrUaRDu1IlMP1rbdW0Kdkcuz/lfNk3EHAm6vBujdn80st7so9+EXo1YrRZ6ujCkY8JAcBdN4dv1Qv04ASY7UoiNS1/JmTgBYDLKeF8IeXzYEj/ZFS4o9Bk4wRBtMPpJclaZG68dZ0Xz55DPTP3kNaago23FfsvOFM9wC8kvmEvAiDRZ/7TBOQr23RDoDlP2w856QUsFpPlHjCBeScnis8HzycW2FONXKoEQ8dR0IbyqEwz6Gfb0MZUr57FRWy4uBLIW4Dl1hhK3DG8/mncGDHz8Co5Tw2RMQNub+KUqkfaHFa5sLKKzhcv0kGcAIfPz7c2q5dz89Ju5J9eb6YbWmjyTbbSwBntLRnwtQ3EhYxl+pdt3AZecpl2+jvadA0C8EVSSEyHGCOS+wizvBSQFGkGUUzoikZC3cUscx8bSq4IlfjrdjTeEF9TyzbPbKhbM3kya/78Zsrn/KjyTvGt2wA9W5YgfQ+GTFQ1eEyt6DnnTEuHB3WVfnYcdccvFmiKPOC8s/tHYJ3XXIRf32mUexq7mCuW+gCCooPUUXpnzACaLqdH3UJVYL8Mxh/VmELgPWognPGbzHFgIB9+1sDM7HvFC/40EdF42aeQy2U7rC2B416GioB2wQBF0uAcg8igShzLLVWTO/uLCfDlgSrq6c8GovdjINvI3Q8LjvCwM8/uUKNg/TRP7iMoRSdvjhUugSJ2d41F9+1CA5c2buKfn0q7gMFPmHtoFhX/NVkKaBHwx1pe5MvVhEpPq5t5yFOnvHLESyic9wHMs6jucPCd0INRyj3u+Ae9bvD6EAW/9y3xJevXNVSlP7GYgyUwvUM/jVBrVjncaOAIFXW70j2sp/NZkerH2W1nR7GLc7UwhN/nM4yWcRw4fGm+GpJwGiqhqkTW5yoVUAcmn2h4KTS+YNVwSLImQzTP7muWHnLQ2YV24X7O/pryFxZ8fskoI3JOeJfoqWAfYBNXVi9iv/iWBvbQlxyg97H3BBsQVm0QG+4x+UYMmNF/QQq97si0IEmMlXkw6K7QRUEGql/gaUGA81cxHmVdEvtkNg8owtEX0u8b1n2p+N121ZkALyMaF47dNEVbSKQAx002DXnoJyGr4Ka4WrDd76OCUgb00hPKmpVVS0Jrbjv5dL8b1BGxCJNeOwbCNZODqYvH1ak630i1b1c3HfXKlbpmlrJGN2y3Mgvr/jlM3pITL8FjfB/SJEvQx1Z0sOYVdRrZ4cdRs3dWdmKuYSxW4FX6Lz94F6Y8WiHH4TDNBeAUs4Nj81vlO7oHRjJC8Inkh9gw0OqsS/a5Or14gt8Df9YhE+yE4REsD3nBRdW50EE2go65GE9Gjo9aC3Ruk6FCFRnlccETYhJuBfXvln9kQI9FiTiSA89uwlQb9aQ8mAFvb4FKi21vTo+bLsM31Wf29kg5KmPu/VgCgCb/+x14PORcFoiTm0FJlGhY1xKbT9A9zHY4jxkE0gFamuIw+yr6bm71HWjTrqfB1KFZfgtOhQTVCBPicQLafQez4O2BPckdvsuYQc/tb7mZFIpbhDOadXh9Y5Au5fqmfasRmJKKWBiSHkylviHw55TDywbdwyFASJdQWC28Pm0RyaPNMMRhQxrQZpgZhkAnSykWbncWRW3W4Zbuvgw46rCtg+77N5ekCHjVc9GCQuQPCEuGzyKQ3ZzyCUn00wP0BxDkQrtXWaFkuUk/lUUtgzL89IkaxVNDCjcctEbYEw64EW97DDZt0Dl6G9DKtWQ1clqEYRU0tK2qL7q8zrno8o8jwKbOHSJLlnbqklY1qQzatEaYoqcElBXiNgV07pe+lBUXSSVspbtwqjHC7X7Lh90e5E0ZAIBVm0BjKGrBg8506UsZpmoBv/krktAf4arqYEYQYZGC0gNOTjcQ24AWqJBI2KECcgNZv831fU1lwbR1lpuY2jL0CNTpF2LXLO/NJuITxiK36EFPFzmHWmDsgDaPiejl7FCN+OyXvdseIdZGRydjlqcIvRb35L/87RK+wO7eKoezsJqZCemHeOl+wP74vmUAjPm/U5qkQNkLQrwhABLcSLOprOcxQ4bk08P0GgnV3NfBwbcy2TezlgzJ1J6HUYvd1d43/QSEmCgN4tB3dPHYYFC4aor+iY7LRg1V0hdcoAGJaOhrzVLp1W0bzG3Ma6sVqx2XEL91aln43Oeeq6T/95Kg8CkXOYlutOn2ltBnz+ZjA9y+6hPozSSJAoAh71EbgjI3cmMKKFQIdgyx887IeZN4ukzU3K86ZoU4Jd5NSlS06dWWNbaKlCknArZpyqtshR7+ZF1YgWU6BD626kTcH1X7s9vnCXODpcTF45vknNsD401f06ysY24xZOm8CwvC1EQnBs6yOlyniYLYo8sP8Tt4S8BFE7YBxOXrRwaIXKvSPqE9X5GAQ4NcNzCUsMgTugOOigrn6RsMG5/waqG9FLs6BrhcKM/GIU26Al0mxQ2NAtbnyvS9lThKeQrNp+GMG9PkijuV0BQfr/KGWqDHYlnU0KNd/4jGEHtU59r3bwEEWPG2yoBcUlbosJK41F9vXjioVcFCwFtH6TvGrOqz3NhhGp9+BVmaAOkEaqK6H4kglQSQ3pfPN9YlmEs8pxmr48nsQDnTF93bZLh7N/L6AsQkZPcCAHXnjS9W64wc5tIkkY6ZgVeG8lvXfS2EPCr8HW4+IZIr8TE26GB+nEW8slFWcIEJoCqafGEsY6tU8pIa0ZTePWlK6LHxxbPxfrnPSUbiSZ8rsuZOPlrpTNvtvRN8sLt2Olzoa3i7o02PRP99hBHpryg71aqhk6GIWGE6Qs98SYfN6lE1iI6Q7fHWKP/TBtmyCBzGaGKlb72cW7SUpfFF9zQxgFXSO8caaF1pJKrvva9xyqLW0sWgg47So+K8ojX2lkEI+vUcZNB9AYjv/E0QhrmAf0HifkdJI/bKPmHCSamVN4FrK1t406EuuBFnzvM9F8E9OX0cmyKuehhVrpjYN4z0dICaD1y9k9XAI7yiXNlg7sIV2KG1UDo+ykgtKtyEELlhqUFd5s38z+stAkGeZGEX+9+r/ztffJICxdmM6OQhqhKzWDi6cMgl+vuL5+hkw6vX9TEp12WY+V9Bj6NYJ4dhqsbKF+tkWYUq1JgpkLgSol2aw8MzgiesHIFpCERmfqc7UhO6//9grifczxhK+itVTvnvXcqdcKPDGJPTflYML+wJqUwrgVjKq0wYLRQYE3nAnla7ls1NewcUlYkCZNZ/7O/Td75GunDxee1xkO1w4dLtecOyYtKaxrp+S419hhCWcNlJFYAupi1/3Ru5jv/TJWchCtLFx58FsOnkvjlKt6hkP8VsAdHRt3MMeQEi4NheNRQQ8nT4xPzL+dR2p/gIi85g4AYcimPnFu4AGrPglUBRHl+2F7d4hBQf16HDPv2oKUnhjfHDVndsV035dR6VCHBp7LrBSLG/espEu5Bz03USZDI8dUjtxHZsYtwI3GSHoAdogScdd5ymFLbvacmMjVcqJUpyIS226wXsGDzAnNKtxtNj9py2NPeqspoXEjXZ1x3nLgSwo18s534YCTyNqDOTkjabnJxu922Kk3a0KptY6YksEaYjtGOAcg9QFb9xzrEBS2r3lRZiIfxNKkwiLMqKDOEkwcxjpDdcjoqoXUwWB43L6SoxHPTcQewA258+1Fs4rUGBCy7JyQwMfb1AulV2EWMvfyaJUj13LfhFqjBCjbhQh3++j8wCSkWbT7+1VXJkh8Fy3SeBShZeaX9uLApKwI7WNsyEpDPw1xuEWlla7i5xvVFj3or0KFjsMhyn0XvPBKJalv6AyXw1hLCIjrxCm0yWIiVqA3mIGGxnRF9HFYvI9mMuLEC/9adFoCdQwh83s8770UYJ3F2SMx5hptUe5HjKr2GehyD2agwdSrGsalS2ep2JjAXYKmzaQs4jL6xmN5MpG7xOPreuH0pF0iV9vq5GKvoKuSL79wD9kwsB0w4kAcc5njsYkgNav1vdlwb+jH+IyU/+GvFWt/w0M4gOPZLrn//c9ecCcUUjbAVcc0cp+03/D9uMoU5zzLejzqi1cVoYekYEOTndX94DlXUtIPCXHtIY1FML4dNUNvc487ZfpHPuiE+ckll4mdHiM5tYW1BguHZWUiK3LJ7fJWSeMCHBYjDfBmag+BYC7SuslqBsSuuXiWBxeTpusAKfd8OnbRxvsk/FRwYHc8MXjdPJAcdf9830mJowOO5y/xMaNmTcwXVGZn+XHUYq5gBMFHs5cIsk532HMvlEetekOjFOJp+fI9CqmC3ahZ2ROsfaS+bNa0/CoZpqDnYdxfpUk5MkoGAkf8mdCiEeGQoBkUWsg0FsUhYO6Q4mNfurg6lOFSRc80b9Jg37gzQg5Z91vTpGA19YiLN1/YaiR+Lu63PTzSh1qHSlhprE9nXczaKncaKyk4DyeEzMlQPK5L56ZQwxxKbP00vY5ljWqfWLlIiBKvrZUFtiRvn7Nr1R4fcPzNFwWm2/JwsFj7qzhATWHbl654ixWtfpRSjHFNQOt1BUBc2wA8Yoq4jTAz4wQq3z5vdUL/H6mHj+8zuTMGbFk6k5GDf8Q9oxqSEP/JZKEsqpmzkXL7jv31AbezDKubYb3veFoG864P54g8mSeR9NoLkhggOTSTM2oJ6gB68O2x/L0v6idfhBwO1C+pWDyhZ33yBetawJeBImMNnCNskgGJsSOT51bMrvrIBYFzED0yG91EVgzg4U1/1+gDzwpjn9zc4zxRmS3GSeuKkroaDcb5/X5csdXDn00zlJA4f/H7ig+tghCwSY/Hx9VZfeLN/uWoDPgZt1sLJ993vsLbPe6CTeSYn7Kr73vHC7Qk0xZo5R3usMZtJjgv2VAfnkGKCxwsi+lhCRCBvtRA7XdRjmlNOyxLqEeV5b4TdugXCbpz8QywQ6juD/E87pSqFiQY1Jrc7OJDUdBEKPyYrp+oNcVzbkPhXZrDjbEBwfjJjOVKLBoWqV4wp3VWnEv3bn9YpfiljIqe1AyNRI3c3HyStFytZRXKlM1ZWkaTM1CVAuuW0blFMgy+Lf9wvhN1Uus4nTYeIj4c1R28CYe6VaGFXfw/+aKtmeh2wMwThqQUgn8sj9razkMX1R7KAtAgICSi2G37Cob6n2ffyAU8T/MOGV3TzGYvkVVPseJAy0o8WoU4oynmkwIMeahng+O7sNSA3HP/codZAu1oACtW2KECAVuvFZzwSG8R8ViG52AOyQc00/VaFIPojSMPG5Z7sfNrL45uyIKeSSUf1jRcvXOm7SnUtlXzFYMdk4GoQN3wawnXSoA3RpmAc9WRW+XGnbtcoAH0DeKXvbocOMPaD7xWOkcloQo48T8ro5pnbPTR2FGe/Ncp5Mvcg3mIAAAA==" },
+            { id: 7, name: "Fish Amritsari", category: "indian starters", price: 380, rating: 4.7, desc: "Deep-fried fish in chickpea batter", img: "https://th.bing.com/th/id/OIP.HIpfTEfPZNat92J2jTe9BQHaEK?w=332&h=180&c=7&r=0&o=7&pid=1.7&rm=3" },
+            { id: 8, name: "Chicken Seekh Kebab", category: "indian starters", price: 320, rating: 4.6, desc: "Minced chicken kebabs with Indian spices", img: "https://tse1.explicit.bing.net/th/id/OIP.ayA-rJFt6wLN7ijLXGiwYAHaHa?rs=1&pid=ImgDetMain&o=7&rm=3" },
+            { id: 9, name: "Hara Bhara Kebab", category: "indian starters", price: 240, rating: 4.5, desc: "Green vegetable and spinach kebabs", img: "https://cdn.mygingergarlickitchen.com/images/675px/675px-hara-bhara-kabab-1.jpg" },
+            { id: 10, name: "Chilli Paneer", category: "indian starters", price: 280, rating: 4.6, desc: "Indo-Chinese style spicy paneer", img: "https://kingofspices.co.nz/wp-content/uploads/2024/02/Chilli-Paneer-600x600.jpg" },
+            
+            // Western Starters (10)
+            { id: 11, name: "Garlic Bread", category: "western starters", price: 180, rating: 4.5, desc: "Toasted bread with garlic butter", img: "https://www.mygingergarlickitchen.com/wp-content/uploads/2021/08/garlic-bread-2.jpg" },
+            { id: 12, name: "Chicken Wings", category: "western starters", price: 320, rating: 4.7, desc: "Crispy chicken wings with hot sauce", img: "https://images.unsplash.com/photo-1567620832903-9fc6debc209f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" },
+            { id: 13, name: "Bruschetta", category: "western starters", price: 220, rating: 4.4, desc: "Toasted bread with tomato and basil", img: "https://i.pinimg.com/originals/87/1a/3d/871a3df84f0ea1543d65c80728bc2ea3.jpg" },
+            { id: 14, name: "Nachos", category: "western starters", price: 280, rating: 4.6, desc: "Tortilla chips with cheese and salsa", img: "https://s-media-cache-ak0.pinimg.com/originals/d4/36/76/d43676e6e69db403ecbeccd3bce7a71b.jpg" },
+            { id: 15, name: "Potato Wedges", category: "western starters", price: 200, rating: 4.3, desc: "Crispy potato wedges with herbs", img: "https://images.unsplash.com/photo-1629115916087-7e8c114a24ed?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" },
+            { id: 16, name: "Cheese Balls", category: "western starters", price: 240, rating: 4.5, desc: "Deep-fried mozzarella cheese balls", img: "https://th.bing.com/th/id/OIP.QlgM3xWSEvclsaM3Av1giAHaLH?o=7rm=3&rs=1&pid=ImgDetMain&o=7&rm=3" },
+            { id: 17, name: "Chicken Popcorn", category: "western starters", price: 260, rating: 4.4, desc: "Bite-sized crispy chicken pieces", img: "https://tse4.mm.bing.net/th/id/OIP.qNG5cb2be1tlxGCYbmjuxwHaLH?rs=1&pid=ImgDetMain&o=7&rm=3" },
+            { id: 18, name: "Onion Rings", category: "western starters", price: 180, rating: 4.2, desc: "Crispy fried onion rings", img: "https://tse3.mm.bing.net/th/id/OIP.qzvmZHo-UdkslZKDyb52TAHaIo?rs=1&pid=ImgDetMain&o=7&rm=3" },
+            { id: 19, name: "Fish Fingers", category: "western starters", price: 300, rating: 4.5, desc: "Breaded fish strips with tartar sauce", img: "https://bradleysfish.com/wp-content/uploads/2021/05/Fish-Fingers-Cod-XL-10-1-Custom-1024x844.jpg" },
+            { id: 20, name: "Stuffed Mushrooms", category: "western starters", price: 280, rating: 4.6, desc: "Mushrooms stuffed with cheese and herbs", img: "https://tse4.mm.bing.net/th/id/OIP.OrHlSZNuPYF3u0rPfMT80QHaLH?rs=1&pid=ImgDetMain&o=7&rm=3" },
+            
+            // Indian Main Course (10)
+            { id: 21, name: "Butter Chicken", category: "indian main-course", price: 380, rating: 4.9, desc: "Chicken in rich tomato and butter gravy", img: "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" },
+            { id: 22, name: "Paneer Butter Masala", category: "indian main-course", price: 320, rating: 4.8, desc: "Cottage cheese in creamy tomato gravy", img: "https://images.unsplash.com/photo-1565557623262-b51c2513a641?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" },
+            { id: 23, name: "Biryani", category: "indian main-course", price: 350, rating: 5.0, desc: "Hyderabadi special aromatic rice dish", img: "https://static.vecteezy.com/system/resources/previews/040/703/949/non_2x/ai-generated-royal-feast-master-the-art-of-chicken-biryani-at-home-generative-ai-photo.jpg" },
+            { id: 24, name: "Palak Paneer", category: "indian main-course", price: 300, rating: 4.7, desc: "Cottage cheese in spinach gravy", img: "https://www.indianhealthyrecipe.com/wp-content/uploads/2023/12/1-1666433552palakpaneer1webp.webp" },
+            { id: 25, name: "Chicken Tikka Masala", category: "indian main-course", price: 380, rating: 4.8, desc: "Grilled chicken in rich tomato gravy", img: "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" },
+            { id: 26, name: "Dal Makhani", category: "indian main-course", price: 280, rating: 4.6, desc: "Black lentils cooked with butter and cream", img: "https://images.unsplash.com/photo-1546833999-b9f581a1996d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" },
+            { id: 27, name: "Rogan Josh", category: "indian main-course", price: 400, rating: 4.8, desc: "Aromatic lamb curry from Kashmir", img: "https://www.recipetocook.co.uk/wp-content/uploads/2024/04/spicy-rogan-josh-recipe.jpg" },
+            { id: 28, name: "Chole Bhature", category: "indian main-course", price: 280, rating: 4.7, desc: "Spicy chickpeas with fried bread", img: "https://i0.wp.com/bakaasur.com/wp-content/uploads/2022/12/chole-bhature.jpg?w=1200&ssl=1" },
+            { id: 29, name: "Malai Kofta", category: "indian main-course", price: 320, rating: 4.7, desc: "Vegetable balls in creamy gravy", img: "https://th.bing.com/th/id/R.43d02ed294b01fc7416071295e67ceea?rik=wW1zJnVP2JvYmg&pid=ImgRaw&r=0" },
+            { id: 30, name: "Fish Curry", category: "indian main-course", price: 360, rating: 4.6, desc: "Fish cooked in South Indian style gravy", img: "https://amazingfoodanddrink.com/wp-content/uploads/2025/03/Best-Fish-Curry-Recipe-with-Coconut-or-Spicy-Variations-5-1024x1024.jpg" },
+            
+            // Western Main Course (10)
+            { id: 31, name: "Grilled Chicken Steak", category: "western main-course", price: 420, rating: 4.8, desc: "Juicy chicken steak with grilled vegetables", img: "https://images.unsplash.com/photo-1563379926898-05f4575a45d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" },
+            { id: 32, name: "Beef Burger", category: "western main-course", price: 320, rating: 4.7, desc: "Juicy beef patty with cheese and veggies", img: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" },
+            { id: 33, name: "Pepperoni Pizza", category: "western main-course", price: 380, rating: 4.8, desc: "Classic pizza with pepperoni and cheese", img: "https://tse1.explicit.bing.net/th/id/OIP.XJO1NF6guXw-_i5ic9TG-QHaFh?w=500&h=373&rs=1&pid=ImgDetMain&o=7&rm=3" },
+            { id: 34, name: "Spaghetti Carbonara", category: "western main-course", price: 320, rating: 4.6, desc: "Pasta with creamy sauce and bacon", img: "https://images.unsplash.com/photo-1598866594230-a7c12756260f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" },
+            { id: 35, name: "Fish and Chips", category: "western main-course", price: 350, rating: 4.7, desc: "Battered fish with french fries", img: "https://images.unsplash.com/photo-1579208030886-b937da0925dc?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" },
+            { id: 36, name: "BBQ Chicken Pizza", category: "western main-course", price: 380, rating: 4.7, desc: "Pizza with BBQ chicken and onions", img: "https://avarecipes.com/wp-content/uploads/2024/08/Bbq-Chicken-Pizza-Origin-Recipe.png" },
+            { id: 37, name: "Beef Steak", category: "western main-course", price: 550, rating: 4.9, desc: "Grilled beef steak with mashed potatoes", img: "https://images.unsplash.com/photo-1546833999-b9f581a1996d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" },
+            { id: 38, name: "Chicken Alfredo Pasta", category: "western main-course", price: 340, rating: 4.6, desc: "Pasta with creamy sauce and chicken", img: "https://images.unsplash.com/photo-1598866594230-a7c12756260f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" },
+            { id: 39, name: "Veggie Burger", category: "western main-course", price: 280, rating: 4.5, desc: "Vegetable patty with fresh toppings", img: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" },
+            { id: 40, name: "Margherita Pizza", category: "western main-course", price: 320, rating: 4.7, desc: "Classic pizza with tomato and mozzarella", img: "https://www.acouplecooks.com/wp-content/uploads/2022/10/Margherita-Pizza-093.jpg" },
+            
+            // Desserts (5)
+            { id: 41, name: "Gulab Jamun", category: "indian desserts", price: 150, rating: 4.8, desc: "Sweet milk balls in sugar syrup", img: "https://as2.ftcdn.net/v2/jpg/08/94/76/25/1000_F_894762571_KXz2mTpbcjHRGMg48iiU4CnI9v7La4EN.jpg" },
+            { id: 42, name: "Rasmalai", category: "indian desserts", price: 180, rating: 4.7, desc: "Cottage cheese patties in sweet milk", img: "https://tse1.mm.bing.net/th/id/OIP.rjZDWRbIM3euQxhTxBeCAAHaNL?rs=1&pid=ImgDetMain&o=7&rm=3" },
+            { id: 43, name: "Chocolate Brownie", category: "western desserts", price: 200, rating: 4.6, desc: "Warm chocolate brownie with ice cream", img: "https://th.bing.com/th/id/R.24c157b911b092db0c2eaa50cd3d9a62?rik=R%2b7Qv2U0HcjB0Q&pid=ImgRaw&r=0" },
+            { id: 44, name: "Cheesecake", category: "western desserts", price: 220, rating: 4.8, desc: "New York style creamy cheesecake", img: "https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" },
+            { id: 45, name: "Tiramisu", category: "western desserts", price: 240, rating: 4.9, desc: "Italian coffee-flavored dessert", img: "https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" },
+            
+            // Beverages (5)
+            { id: 46, name: "Masala Chai", category: "indian beverages", price: 80, rating: 4.7, desc: "Traditional Indian spiced tea", img: "https://th.bing.com/th/id/R.346d3275871c371cc246a6803cb04046?rik=f9e1%2faMqKfHOhw&pid=ImgRaw&r=0" },
+            { id: 47, name: "Mango Lassi", category: "indian beverages", price: 120, rating: 4.8, desc: "Refreshing yogurt and mango drink", img: "https://tse1.mm.bing.net/th/id/OIP.OTXS7wCKFChXYbxC-j-cawAAAA?w=300&h=450&rs=1&pid=ImgDetMain&o=7&rm=3" },
+            { id: 48, name: "Cappuccino", category: "western beverages", price: 150, rating: 4.6, desc: "Italian coffee with frothy milk", img: "https://tbrnewsmedia.com/wp-content/uploads/2024/12/cappuccino-e1734651480746.jpg" },
+            { id: 49, name: "Fresh Lime Soda", category: "indian beverages", price: 100, rating: 4.5, desc: "Refreshing lime with soda", img: "https://gunjanchopra.com/content/images/2022/08/FI-2.jpg" },
+            { id: 50, name: "Mocktail", category: "western beverages", price: 180, rating: 4.6, desc: "Refreshing fruit-based non-alcoholic drink", img: "https://data.thefeedfeed.com/static/2020/01/27/15627060585d25008aeb4fb.jpg" }
+        ];
+
+        // ===== CART SYSTEM =====
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+        function initCart() {
+            updateCart();
+        }
+
+        function addToCart(itemId) {
+            const item = menuItems.find(item => item.id === itemId);
+            const existingItem = cart.find(cartItem => cartItem.id === itemId);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    ...item,
+                    quantity: 1
+                });
+            }
+            
+            updateCart();
+            showNotification(`${item.name} added to cart!`, 'success');
+            
+            // Animate cart icon
+            gsap.to('.cart-icon', {
+                scale: 1.3,
+                duration: 0.2,
+                yoyo: true,
+                repeat: 1
+            });
+        }
+
+        function updateCart() {
+            localStorage.setItem('cart', JSON.stringify(cart));
+            
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.querySelector('.cart-count').textContent = totalItems;
+            
+            renderCartItems();
+            
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            document.getElementById('cartTotalPrice').textContent = `₹${totalPrice}`;
+        }
+
+        function renderCartItems() {
+            const cartItemsContainer = document.getElementById('cartItems');
+            cartItemsContainer.innerHTML = '';
+            
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = '<p style="text-align: center; color: rgba(255, 255, 255, 0.7); padding: 40px 0;">Your cart is empty</p>';
+                return;
+            }
+            
+            cart.forEach(item => {
+                const cartItemElement = document.createElement('div');
+                cartItemElement.className = 'cart-item';
+                cartItemElement.innerHTML = `
+                    <div class="cart-item-info">
+                        <h4>${item.name}</h4>
+                        <div class="cart-item-price">₹${item.price} × ${item.quantity}</div>
+                    </div>
+                    <div class="cart-item-actions">
+                        <div class="cart-item-quantity">
+                            <button class="quantity-btn decrease-quantity" data-id="${item.id}">-</button>
+                            <span>${item.quantity}</span>
+                            <button class="quantity-btn increase-quantity" data-id="${item.id}">+</button>
+                        </div>
+                        <button class="quantity-btn remove-item" data-id="${item.id}" style="background: linear-gradient(135deg, #EF476F, #ff6b81);">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                `;
+                
+                cartItemsContainer.appendChild(cartItemElement);
+            });
+            
+            // Add event listeners to quantity buttons
+            document.querySelectorAll('.decrease-quantity').forEach(button => {
+                button.addEventListener('click', function() {
+                    const itemId = parseInt(this.getAttribute('data-id'));
+                    updateQuantity(itemId, -1);
+                });
+            });
+            
+            document.querySelectorAll('.increase-quantity').forEach(button => {
+                button.addEventListener('click', function() {
+                    const itemId = parseInt(this.getAttribute('data-id'));
+                    updateQuantity(itemId, 1);
+                });
+            });
+            
+            document.querySelectorAll('.remove-item').forEach(button => {
+                button.addEventListener('click', function() {
+                    const itemId = parseInt(this.getAttribute('data-id'));
+                    removeFromCart(itemId);
+                });
+            });
+        }
+
+        function updateQuantity(itemId, change) {
+            const itemIndex = cart.findIndex(item => item.id === itemId);
+            
+            if (itemIndex !== -1) {
+                cart[itemIndex].quantity += change;
+                
+                if (cart[itemIndex].quantity <= 0) {
+                    cart.splice(itemIndex, 1);
+                }
+                
+                updateCart();
+            }
+        }
+
+        function removeFromCart(itemId) {
+            cart = cart.filter(item => item.id !== itemId);
+            updateCart();
+            showNotification('Item removed from cart', 'warning');
+        }
+
+        // ===== MENU SYSTEM =====
+        function initMenu() {
+            renderMenuItems();
+        }
+
+        function renderMenuItems(filter = 'all') {
+            const menuGrid = document.getElementById('menuGrid');
+            menuGrid.innerHTML = '';
+            
+            const filteredItems = filter === 'all' 
+                ? menuItems 
+                : menuItems.filter(item => item.category.includes(filter));
+            
+            filteredItems.forEach(item => {
+                const menuItemElement = document.createElement('div');
+                menuItemElement.className = 'menu-item';
+                menuItemElement.innerHTML = `
+                    <img src="${item.img}" alt="${item.name}" class="menu-item-img">
+                    <div class="menu-item-content">
+                        <div class="menu-item-title">
+                            <h3>${item.name}</h3>
+                            <div class="menu-item-price">₹${item.price}</div>
+                        </div>
+                        <p class="menu-item-desc">${item.desc}</p>
+                        <div class="menu-item-footer">
+                            <div class="menu-item-rating">
+                                ${'★'.repeat(Math.floor(item.rating))}${'☆'.repeat(5 - Math.floor(item.rating))} ${item.rating}
+                            </div>
+                            <button class="add-to-cart" data-id="${item.id}">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                
+                menuGrid.appendChild(menuItemElement);
+            });
+            
+            // Add event listeners to add-to-cart buttons
+            document.querySelectorAll('.add-to-cart').forEach(button => {
+                button.addEventListener('click', function() {
+                    const itemId = parseInt(this.getAttribute('data-id'));
+                    addToCart(itemId);
+                });
+            });
+        }
+
+        // ===== ANIMATIONS =====
+        function initAnimations() {
+            // Header scroll effect
+            window.addEventListener('scroll', function() {
+                const header = document.getElementById('mainHeader');
+                if (window.scrollY > 50) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+                
+                // Update scroll progress
+                const scrollProgress = document.getElementById('scrollProgress');
+                const scrollTop = window.pageYOffset;
+                const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                const progress = (scrollTop / docHeight) * 100;
+                scrollProgress.style.width = progress + '%';
+            });
+
+            // Cursor follower
+            const cursorFollower = document.getElementById('cursorFollower');
+            document.addEventListener('mousemove', (e) => {
+                gsap.to(cursorFollower, {
+                    x: e.clientX - 10,
+                    y: e.clientY - 10,
+                    duration: 0.2,
+                    ease: 'power2.out'
+                });
+            });
+
+            // Typing animation for hero
+            const heroText = "Have A Bite ";
+            gsap.to("#typed-text", {
+                duration: 2,
+                text: heroText,
+                ease: "power2.inOut",
+                delay: 0.5
+            });
+
+            // Menu item animations on scroll
+            gsap.utils.toArray('.menu-item').forEach(item => {
+                gsap.from(item, {
+                    scrollTrigger: {
+                        trigger: item,
+                        start: 'top 85%',
+                        toggleActions: 'play none none reverse'
+                    },
+                    y: 60,
+                    opacity: 0,
+                    duration: 1,
+                    ease: 'power3.out'
+                });
+            });
+
+            // Section title animations
+            gsap.utils.toArray('.section-title').forEach(title => {
+                gsap.from(title, {
+                    scrollTrigger: {
+                        trigger: title,
+                        start: 'top 90%'
+                    },
+                    y: 40,
+                    opacity: 0,
+                    duration: 1,
+                    ease: 'power3.out'
+                });
+            });
+
+            // Interactive orb hover effects
+            const orbs = document.querySelectorAll('.floating-orb');
+            orbs.forEach(orb => {
+                orb.addEventListener('mouseenter', () => {
+                    gsap.to(orb, {
+                        scale: 1.2,
+                        opacity: 0.5,
+                        duration: 0.3,
+                        ease: 'power2.out'
+                    });
+                });
+                orb.addEventListener('mouseleave', () => {
+                    gsap.to(orb, {
+                        scale: 1,
+                        opacity: 0.3,
+                        duration: 0.3,
+                        ease: 'power2.out'
+                    });
+                });
+            });
+
+            // Logo animation on hover
+            const logo = document.querySelector('.logo');
+            logo.addEventListener('mouseenter', () => {
+                gsap.to('.logo-icon', {
+                    rotation: 20,
+                    scale: 1.1,
+                    duration: 0.5,
+                    ease: 'back.out(1.7)'
+                });
+            });
+            logo.addEventListener('mouseleave', () => {
+                gsap.to('.logo-icon', {
+                    rotation: 0,
+                    scale: 1,
+                    duration: 0.5,
+                    ease: 'back.out(1.7)'
+                });
+            });
+        }
+
+        // ===== EVENT LISTENERS =====
+        function initEventListeners() {
+            // Menu filter buttons
+            document.querySelectorAll('.filter-btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                    const filter = this.getAttribute('data-filter');
+                    renderMenuItems(filter);
+                });
+            });
+
+            // Cart modal
+            document.getElementById('cartIcon').addEventListener('click', () => {
+                document.getElementById('cartModal').classList.add('active');
+            });
+
+            document.getElementById('closeCart').addEventListener('click', () => {
+                document.getElementById('cartModal').classList.remove('active');
+            });
+
+            // Close cart when clicking outside
+            document.addEventListener('click', (event) => {
+                const cartModal = document.getElementById('cartModal');
+                const cartIcon = document.getElementById('cartIcon');
+                if (!cartModal.contains(event.target) && !cartIcon.contains(event.target) && cartModal.classList.contains('active')) {
+                    cartModal.classList.remove('active');
+                }
+            });
+
+            // Copy coupon code
+            document.getElementById('copyCoupon').addEventListener('click', function() {
+                const couponCode = document.getElementById('couponCode').textContent;
+                navigator.clipboard.writeText(couponCode)
+                    .then(() => {
+                        const originalText = this.textContent;
+                        this.textContent = 'Copied!';
+                        this.style.background = 'linear-gradient(135deg, var(--success), #4CE4B8)';
+                        
+                        setTimeout(() => {
+                            this.textContent = originalText;
+                            this.style.background = 'linear-gradient(135deg, var(--primary), #ff8c5a)';
+                        }, 2000);
+                    })
+                    .catch(err => {
+                        console.error('Failed to copy: ', err);
+                    });
+            });
+
+            // Checkout button
+            document.getElementById('checkoutBtn').addEventListener('click', function() {
+                if (cart.length === 0) {
+                    showNotification('Your cart is empty!', 'warning');
+                    return;
+                }
+                
+                const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+                const orderId = 'ORDER_' + Math.random().toString(36).substr(2, 9).toUpperCase();
+                
+                // In a real application, integrate with payment gateway here
+                alert(`Order placed successfully!\n\nOrder ID: ${orderId}\nTotal: ₹${total}\n\nThank you for ordering from Have A Bite!`);
+                
+                cart = [];
+                updateCart();
+                document.getElementById('cartModal').classList.remove('active');
+                
+                showNotification('Order placed successfully!', 'success');
+            });
+
+            // UPI payment buttons
+            document.querySelectorAll('.upi-option').forEach(button => {
+                button.addEventListener('click', function() {
+                    const upiId = 'haveabite@upi';
+                    const amount = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+                    alert(`Please pay ₹${amount} to ${upiId} using the selected UPI app.`);
+                });
+            });
+
+            // Navigation buttons
+            document.getElementById('viewMenuBtn').addEventListener('click', () => {
+                document.getElementById('menu').scrollIntoView({ behavior: 'smooth' });
+            });
+
+            document.getElementById('reserveBtn').addEventListener('click', () => {
+                alert('Table reservation feature coming soon!');
+            });
+
+            document.getElementById('orderNowHeader').addEventListener('click', () => {
+                document.getElementById('cartModal').classList.add('active');
+            });
+
+            document.getElementById('getDirections').addEventListener('click', () => {
+                window.open('https://maps.google.com/?q=Have+A+Bite+Jubilee+Hills+Hyderabad', '_blank');
+            });
+
+            // Smooth scrolling for navigation links
+            document.querySelectorAll('.nav-links a').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if (targetId.startsWith('#')) {
+                        const targetElement = document.querySelector(targetId);
+                        if (targetElement) {
+                            targetElement.scrollIntoView({ 
+                                behavior: 'smooth',
+                                block: 'start'
+                            });
+                            
+                            // Update active link
+                            document.querySelectorAll('.nav-links a').forEach(l => l.classList.remove('active'));
+                            this.classList.add('active');
+                        }
+                    }
+                });
+            });
+
+            // Subscribe button
+            document.getElementById('subscribeBtn').addEventListener('click', function() {
+                const email = document.getElementById('newsletterEmail').value;
+                if (email && email.includes('@')) {
+                    showNotification('Successfully subscribed to newsletter!', 'success');
+                    document.getElementById('newsletterEmail').value = '';
+                } else {
+                    showNotification('Please enter a valid email address', 'warning');
+                }
+            });
+
+            // Ripple effect for buttons
+            document.querySelectorAll('.btn').forEach(button => {
+                button.addEventListener('click', function(e) {
+                    const rect = this.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    
+                    const ripple = document.createElement('span');
+                    ripple.className = 'ripple';
+                    ripple.style.left = x + 'px';
+                    ripple.style.top = y + 'px';
+                    
+                    this.appendChild(ripple);
+                    setTimeout(() => ripple.remove(), 600);
+                });
+            });
+        }
+
+        // ===== NOTIFICATION SYSTEM =====
+        function showNotification(message, type = 'info') {
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.className = 'notification';
+            
+            let icon = 'info-circle';
+            let bgColor = 'linear-gradient(135deg, var(--info), #5FBAD9)';
+            
+            if (type === 'success') {
+                icon = 'check-circle';
+                bgColor = 'linear-gradient(135deg, var(--success), #4CE4B8)';
+            } else if (type === 'warning') {
+                icon = 'exclamation-triangle';
+                bgColor = 'linear-gradient(135deg, var(--warning), #FFE4A6)';
+            } else if (type === 'danger') {
+                icon = 'times-circle';
+                bgColor = 'linear-gradient(135deg, var(--danger), #ff6b81)';
+            }
+            
+            notification.innerHTML = `
+                <div style="position: fixed; bottom: 20px; right: 20px; background: ${bgColor}; color: white; padding: 20px 30px; border-radius: 15px; z-index: 3000; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3); display: flex; align-items: center; gap: 15px; backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.1); max-width: 400px; animation: slideInRight 0.5s ease;">
+                    <i class="fas fa-${icon}" style="font-size: 1.5rem;"></i>
+                    <p style="margin: 0; font-size: 1rem; font-weight: 500;">${message}</p>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Remove after 3 seconds
+            setTimeout(() => {
+                notification.style.animation = 'slideOutRight 0.5s ease';
+                setTimeout(() => notification.remove(), 500);
+            }, 3000);
+            
+            // Add CSS for notification animations
+            if (!document.getElementById('notification-styles')) {
+                const style = document.createElement('style');
+                style.id = 'notification-styles';
+                style.textContent = `
+                    @keyframes slideInRight {
+                        from { transform: translateX(100%); opacity: 0; }
+                        to { transform: translateX(0); opacity: 1; }
+                    }
+                    @keyframes slideOutRight {
+                        from { transform: translateX(0); opacity: 1; }
+                        to { transform: translateX(100%); opacity: 0; }
+                    }
+                `;
+                document.head.appendChild(style);
+            }
+        }
+
+        // ===== OFFLINE DETECTION =====
+        function initOfflineDetection() {
+            function updateOnlineStatus() {
+                const offlineNotification = document.getElementById('offlineNotification');
+                if (!navigator.onLine) {
+                    offlineNotification.classList.add('active');
+                } else {
+                    offlineNotification.classList.remove('active');
+                }
+            }
+            
+            window.addEventListener('online', updateOnlineStatus);
+            window.addEventListener('offline', updateOnlineStatus);
+            
+            updateOnlineStatus();
+        }
+
+        // ===== SERVICE WORKER FOR PWA =====
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                const serviceWorkerScript = `
+                    self.addEventListener('install', event => {
+                        event.waitUntil(
+                            caches.open('have-a-bite-v3').then(cache => {
+                                return cache.addAll([
+                                    '/',
+                                    '/index.html'
+                                ]);
+                            })
+                        );
+                    });
+                    
+                    self.addEventListener('fetch', event => {
+                        event.respondWith(
+                            caches.match(event.request).then(response => {
+                                return response || fetch(event.request);
+                            })
+                        );
+                    });
+                `;
+                
+                const blob = new Blob([serviceWorkerScript], { type: 'application/javascript' });
+                const workerURL = URL.createObjectURL(blob);
+                
+                navigator.serviceWorker.register(workerURL)
+                    .then(registration => {
+                        console.log('Service Worker registered with scope:', registration.scope);
+                    })
+                    .catch(error => {
+                        console.log('Service Worker registration failed:', error);
+                    });
+            });
+        }
+
+        // ===== PARALLAX EFFECT =====
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const stars1 = document.getElementById('stars-1');
+            const stars2 = document.getElementById('stars-2');
+            const stars3 = document.getElementById('stars-3');
+            
+            if (stars1) stars1.style.transform = `translateY(${scrolled * 0.2}px)`;
+            if (stars2) stars2.style.transform = `translateY(${scrolled * 0.4}px)`;
+            if (stars3) stars3.style.transform = `translateY(${scrolled * 0.6}px)`;
+        });
+    </script>
+</body>
+</html>
